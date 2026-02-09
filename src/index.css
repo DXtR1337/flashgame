@@ -3,11 +3,61 @@
 @tailwind utilities;
 
 @layer base {
+    :root {
+        --bg-deep: #0f1117;
+        --bg-surface: #1a1c25;
+        --border-subtle: #2e3140;
+        --room-kitchen: #e8a838;
+        --room-bathroom: #4a8090;
+        --room-hallway: #7a7060;
+        --room-szymonroom: #506050;
+        --room-all: #605870;
+    }
     body {
-        @apply bg-slate-950 text-slate-50;
+        @apply text-slate-50;
+        background-color: var(--bg-deep);
+        font-family: 'Space Grotesk', system-ui, sans-serif;
     }
 }
 
+@layer components {
+    /* Display — pixel font for game titles, mission complete */
+    .text-display { @apply font-pixel text-2xl tracking-tight; }
+    /* Heading — mission titles, modal headers */
+    .text-heading { @apply font-bold text-xl tracking-tight; }
+    /* Subhead — act labels, section headers (pixel) */
+    .text-subhead { @apply font-pixel text-xs tracking-wide uppercase; }
+    /* Label — stat names, meter labels */
+    .text-label { @apply text-xs font-medium text-slate-400 tracking-wide uppercase; }
+    /* Caption — smallest readable text (11px min) */
+    .text-caption { @apply text-[11px] font-normal text-slate-500; }
+    /* Body — dialog text, descriptions */
+    .text-body { @apply text-sm font-normal leading-relaxed; }
+    /* Stat — XP, percentages, counters */
+    .text-stat { @apply text-lg font-bold tabular-nums; }
+}
+
+/* Noise grain — subtle texture overlay */
+.grain { position: relative; }
+.grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 100;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px;
+}
+
+.image-rendering-pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Existing utility classes */
 .dirty-area {
     position: relative;
     overflow: hidden;
@@ -44,17 +94,20 @@
 }
 
 @keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 0.5;
-    }
-
-    50% {
-        opacity: 0.8;
-    }
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
 }
 
 .sparkle-effect {
     @apply animate-sparkle;
+}
+
+@keyframes combo-shake {
+    0%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-3px, 2px); }
+    30% { transform: translate(3px, -2px); }
+    45% { transform: translate(-2px, -1px); }
+    60% { transform: translate(2px, 1px); }
+    75% { transform: translate(-1px, 2px); }
+    90% { transform: translate(1px, -1px); }
 }

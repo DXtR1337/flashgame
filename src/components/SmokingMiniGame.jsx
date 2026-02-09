@@ -7,7 +7,7 @@ const PHASES = [
     { label: 'WYDYCHAJ', action: 'exhale', emoji: '💨', color: 'sky', duration: 2000 },
 ]
 
-const SmokingMiniGame = ({ onComplete }) => {
+const SmokingMiniGame = ({ onComplete, onPhaseChange }) => {
     const [round, setRound] = useState(0) // 0-2 = 3 rounds
     const [phase, setPhase] = useState(0) // 0=inhale, 1=hold, 2=exhale
     const [holding, setHolding] = useState(false)
@@ -20,6 +20,11 @@ const SmokingMiniGame = ({ onComplete }) => {
 
     const currentPhase = PHASES[phase]
     const totalRounds = 3
+
+    // Notify parent of phase changes for sprite sync
+    useEffect(() => {
+        if (onPhaseChange) onPhaseChange(done ? 'done' : currentPhase.action)
+    }, [phase, round, done])
 
     // Progress bar fills while holding/clicking
     useEffect(() => {
@@ -97,12 +102,12 @@ const SmokingMiniGame = ({ onComplete }) => {
 
     return (
         <div
-            className="select-none w-[340px] bg-slate-900 border-2 border-slate-700 rounded-3xl p-8 text-center"
+            className="select-none w-[340px] bg-surface border border-[var(--border-subtle)] rounded-2xl p-8 text-center grain"
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
         >
-            <div className="text-xs text-slate-500 font-bold uppercase tracking-widest mb-1">
+            <div className="text-label mb-1">
                 Przerwa techniczna
             </div>
             <div className="text-2xl font-black text-white mb-6">

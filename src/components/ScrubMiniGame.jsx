@@ -167,7 +167,7 @@ const ScrubMiniGame = ({ onComplete }) => {
     }, [isHolding, handlePointerUp])
 
     return (
-        <div className="flex flex-col items-center gap-8 p-8 bg-slate-900/95 backdrop-blur-2xl rounded-[3rem] border-4 border-slate-700 shadow-2xl max-w-2xl w-full select-none">
+        <div className="flex flex-col items-center gap-8 p-8 bg-surface rounded-2xl border border-[var(--border-subtle)] shadow-xl grain max-w-2xl w-full select-none">
             {/* Title */}
             <div className="text-center">
                 <h2 className="text-2xl font-black text-white uppercase tracking-tighter mb-2 italic">

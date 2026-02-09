@@ -1,19 +1,46 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useGameStore } from '../store/useGameStore'
 
 const SENDER_CONFIG = {
-    'Michał': { emoji: '🧑‍💼', bg: 'bg-red-900/20', border: 'border-red-700/50', text: 'text-red-200', nameColor: 'text-red-400/70' },
-    'Bartek': { emoji: '🎸', bg: 'bg-blue-900/20', border: 'border-blue-700/50', text: 'text-blue-200', nameColor: 'text-blue-400/70' },
-    'System': { emoji: '⚙️', bg: 'bg-amber-900/20', border: 'border-amber-700/50', text: 'text-amber-200', nameColor: 'text-amber-400/70' },
-    'Szymon': { emoji: '🧹', bg: 'bg-slate-800/80', border: 'border-slate-600/50', text: 'text-slate-100', nameColor: 'text-slate-400/70' },
+    'Michał': {
+        portrait: '/assets/portraits/portrait_michal.png',
+        bg: 'bg-[#2a1818]/95',
+        border: 'border-red-500/40',
+        text: 'text-red-200',
+        nameColor: 'text-red-400',
+        tailColor: '#2a1818'
+    },
+    'Bartek': {
+        portrait: '/assets/portraits/portrait_bartek.png',
+        bg: 'bg-[#181e2a]/95',
+        border: 'border-blue-500/40',
+        text: 'text-blue-200',
+        nameColor: 'text-blue-400',
+        tailColor: '#181e2a'
+    },
+    'System': {
+        portrait: '/assets/portraits/portrait_system.png',
+        bg: 'bg-[#2a2418]/95',
+        border: 'border-amber-500/40',
+        text: 'text-amber-200',
+        nameColor: 'text-amber-400',
+        tailColor: '#2a2418'
+    },
+    'Szymon': {
+        emoji: '🧹',
+        bg: 'bg-[#1e1e22]/95',
+        border: 'border-slate-500/40',
+        text: 'text-slate-100',
+        nameColor: 'text-slate-400',
+        tailColor: '#1e1e22'
+    },
 }
 
 const DialogBox = () => {
     const { dialogs } = useGameStore()
     const [, tick] = useState(0)
 
-    // Re-render every second to dismiss old dialogs
     useEffect(() => {
         const timer = setInterval(() => tick(t => t + 1), 1000)
         return () => clearInterval(timer)
@@ -21,51 +48,67 @@ const DialogBox = () => {
 
     if (!dialogs || dialogs.length === 0) return null
 
-    // Show only last 3 dialogs that are less than 6s old
     const now = Date.now()
+    // Filter out Szymon (rendered above character in RoomLayout) + age filter
     const visibleDialogs = dialogs
-        .filter(d => now - d.id < 6000)
+        .filter(d => d.sender !== 'Szymon' && now - d.id < 8000)
         .slice(-3)
 
     if (visibleDialogs.length === 0) return null
 
     return (
-        <div className="fixed bottom-32 left-8 w-full max-w-sm px-4 pointer-events-none z-50">
-            <div className="space-y-2">
+        <div className="fixed bottom-40 left-20 max-w-lg pointer-events-none z-50">
+            <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
                     {visibleDialogs.map((dialog) => {
                         const config = SENDER_CONFIG[dialog.sender] || SENDER_CONFIG['System']
                         const age = now - dialog.id
-                        const fadeOut = age > 4500
+                        const fadeOut = age > 6500
+                        const isNew = age < 500
 
                         return (
                             <motion.div
                                 key={dialog.id}
-                                initial={{ y: 20, opacity: 0, scale: 0.9, x: -10 }}
+                                initial={{ x: -40, opacity: 0, scale: 0.9 }}
                                 animate={{
-                                    y: 0,
+                                    x: 0,
                                     opacity: fadeOut ? 0.4 : 1,
-                                    scale: 1,
-                                    x: 0
+                                    scale: 1
                                 }}
-                                exit={{ opacity: 0, x: -20, scale: 0.9, transition: { duration: 0.2 } }}
-                                className={`p-3 rounded-2xl shadow-2xl border backdrop-blur-md pointer-events-auto flex gap-3 items-start
-                                    ${config.bg} ${config.border} ${config.text}
-                                `}
+                                exit={{ x: -30, opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+                                transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+                                className="flex items-end gap-3 pointer-events-auto"
                             >
-                                {/* Sender Avatar */}
-                                <div className="shrink-0 w-8 h-8 rounded-full bg-black/20 flex items-center justify-center text-lg border border-white/10">
-                                    {config.emoji}
+                                {/* Big Portrait */}
+                                <div className={`shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 ${config.border} shadow-lg bg-black/30`}>
+                                    {config.portrait
+                                        ? <img src={config.portrait} alt={dialog.sender} className="w-full h-full object-cover image-rendering-pixelated" style={{ imageRendering: 'pixelated' }} />
+                                        : <span className="w-full h-full flex items-center justify-center text-2xl">{config.emoji}</span>
+                                    }
                                 </div>
 
-                                <div className="flex-1 min-w-0">
-                                    <span className={`font-black uppercase tracking-widest text-[9px] ${config.nameColor}`}>
+                                {/* Speech Bubble */}
+                                <motion.div
+                                    animate={isNew ? { borderColor: ['rgba(255,255,255,0.6)', 'rgba(255,255,255,0)', 'rgba(255,255,255,0)'] } : {}}
+                                    transition={isNew ? { duration: 0.8 } : {}}
+                                    className={`relative ${config.bg} backdrop-blur-sm rounded-xl rounded-bl-none px-4 py-3 max-w-[320px] shadow-lg border ${config.border}`}
+                                >
+                                    {/* Tail pointing to avatar */}
+                                    <div
+                                        className="absolute -left-2 bottom-2 w-0 h-0"
+                                        style={{
+                                            borderTop: '6px solid transparent',
+                                            borderRight: `8px solid ${config.tailColor}`,
+                                            borderBottom: '6px solid transparent',
+                                        }}
+                                    />
+                                    <span className={`text-[11px] font-black uppercase tracking-wider block mb-1 ${config.nameColor}`}>
                                         {dialog.sender}
                                     </span>
-                                    <p className="text-sm font-medium leading-snug mt-0.5">
+                                    <p className={`text-base leading-snug ${config.text}`}>
                                         {dialog.text || dialog.message}
                                     </p>
-                                </div>
+                                </motion.div>
                             </motion.div>
                         )
                     })}

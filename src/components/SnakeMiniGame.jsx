@@ -363,7 +363,7 @@ const SnakeMiniGame = ({ onComplete }) => {
     // INTRO SCREEN
     if (gamePhase === 'intro') {
         return (
-            <div className="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center">
+            <div className="absolute inset-0 bg-slate-950 flex items-center justify-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -389,7 +389,7 @@ const SnakeMiniGame = ({ onComplete }) => {
     // WIN SCREEN
     if (gamePhase === 'win') {
         return (
-            <div className="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center">
+            <div className="absolute inset-0 bg-slate-950 flex items-center justify-center">
                 <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -412,7 +412,7 @@ const SnakeMiniGame = ({ onComplete }) => {
     // LOSE SCREEN
     if (gamePhase === 'lose') {
         return (
-            <div className="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center">
+            <div className="absolute inset-0 bg-slate-950 flex items-center justify-center">
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -429,7 +429,7 @@ const SnakeMiniGame = ({ onComplete }) => {
     const isStunned = gamePhase === 'stunned'
 
     return (
-        <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center p-2 sm:p-4 overflow-hidden">
+        <div className="absolute inset-0 bg-slate-950 flex flex-col items-center p-2 sm:p-4 overflow-hidden">
             {/* Title */}
             <div className="text-center mb-2">
                 <h2 className="text-lg sm:text-xl font-black text-emerald-400">

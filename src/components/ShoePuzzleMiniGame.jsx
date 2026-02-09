@@ -155,7 +155,7 @@ const ShoePuzzleMiniGame = ({ onComplete }) => {
     }
 
     return (
-        <div className="flex flex-col items-center gap-4 p-6 bg-slate-900/98 backdrop-blur-2xl rounded-[3rem] border-4 border-slate-700 shadow-2xl max-w-5xl w-full h-[650px] select-none overflow-hidden relative">
+        <div className="flex flex-col items-center gap-4 p-6 bg-surface rounded-2xl border border-[var(--border-subtle)] shadow-xl grain max-w-5xl w-full h-[650px] select-none overflow-hidden relative">
             {/* Header */}
             <div className="text-center z-10">
                 <h2 className="text-3xl font-black text-white uppercase tracking-tighter mb-1 italic">

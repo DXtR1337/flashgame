@@ -9,10 +9,10 @@ import DialogBox from './components/DialogBox'
 import EndScreen from './components/EndScreen'
 import GameOver from './components/GameOver'
 import AchievementToast from './components/AchievementToast'
-import TrustMeter from './components/TrustMeter'
 import ComboCounter from './components/ComboCounter'
 import ToolBar from './components/ToolBar'
 import Map from './components/Map'
+import DevMenu from './components/DevMenu'
 
 function App() {
     const { gameState, latestAchievement, clearLatestAchievement, dialogs } = useGameStore()
@@ -25,6 +25,8 @@ function App() {
         setGameOverMessage(message)
         useGameStore.getState().setGameState('GAMEOVER')
         useGameStore.getState().incrementStat('gameOvers')
+        useGameStore.getState().updateTrust('michal', -5)
+        useGameStore.getState().updateTrust('bartek', -3)
     }
 
     // Reset game and global keyboard listeners
@@ -58,7 +60,6 @@ function App() {
                 {gameState === 'PLAYING' && (
                     <div key="playing" className="relative min-h-screen">
                         <GameHUD onOpenMap={() => setIsMapOpen(true)} />
-                        <TrustMeter />
                         <ComboCounter />
                         <MissionRenderer />
                         <ToolBar />
@@ -93,6 +94,9 @@ function App() {
                     />
                 )}
             </AnimatePresence>
+
+            {/* Dev Menu (always available, toggled by ';') */}
+            <DevMenu />
         </div>
     )
 }

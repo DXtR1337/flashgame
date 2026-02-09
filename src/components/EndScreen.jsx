@@ -80,10 +80,10 @@ const EndScreen = () => {
                             {content.emoji}
                         </motion.span>
                     </div>
-                    <h1 className={`text-5xl font-black mb-4 italic uppercase tracking-tighter ${content.color}`}>
+                    <h1 className={`font-pixel text-3xl mb-4 ${content.color}`}>
                         {content.title}
                     </h1>
-                    <p className="text-xl text-slate-400 max-w-2xl mx-auto font-medium leading-relaxed">
+                    <p className="text-body text-slate-400 max-w-2xl mx-auto">
                         {content.subtitle}
                     </p>
                 </motion.div>
@@ -104,7 +104,7 @@ const EndScreen = () => {
                                 Świadectwo
                             </h2>
                             <div className="h-0.5 w-64 bg-slate-900 mx-auto" />
-                            <p className="text-xs uppercase font-black tracking-widest text-slate-400 mt-2">{content.certTitle}</p>
+                            <p className="text-label mt-2">{content.certTitle}</p>
                         </div>
 
                         <p className="text-xl font-serif italic text-slate-600 mb-2">Niniejszym zaświadczamy, że</p>
@@ -147,19 +147,19 @@ const EndScreen = () => {
                 {/* Final Stats Summary */}
                 <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-slate-900/50 p-6 rounded-3xl border border-white/5 text-center">
-                        <div className="text-[10px] uppercase font-black text-slate-500 tracking-widest mb-1">Przedmioty</div>
-                        <div className="text-3xl font-black text-white">{stats.itemsCleaned}</div>
+                        <div className="text-label mb-1">Przedmioty</div>
+                        <div className="text-stat text-2xl text-white">{stats.itemsCleaned}</div>
                     </div>
                     <div className="bg-slate-900/50 p-6 rounded-3xl border border-white/5 text-center">
-                        <div className="text-[10px] uppercase font-black text-slate-500 tracking-widest mb-1">Combo Max</div>
+                        <div className="text-label mb-1">Combo Max</div>
                         <div className="text-3xl font-black text-amber-400">{stats.maxCombo}</div>
                     </div>
                     <div className="bg-slate-900/50 p-6 rounded-3xl border border-white/5 text-center">
-                        <div className="text-[10px] uppercase font-black text-slate-500 tracking-widest mb-1">XDDD Count</div>
+                        <div className="text-label mb-1">XDDD Count</div>
                         <div className="text-3xl font-black text-purple-400">{stats.xdddCount}</div>
                     </div>
                     <div className="bg-slate-900/50 p-6 rounded-3xl border border-white/5 text-center">
-                        <div className="text-[10px] uppercase font-black text-slate-500 tracking-widest mb-1">Osiągnięcia</div>
+                        <div className="text-label mb-1">Osiągnięcia</div>
                         <div className="text-3xl font-black text-emerald-400">{achievements.length}</div>
                     </div>
                 </div>
@@ -198,7 +198,7 @@ const EndScreen = () => {
                     </motion.button>
                 </div>
 
-                <p className="text-center text-slate-600 text-[10px] font-bold uppercase mt-12 tracking-[0.3em]">
+                <p className="text-center text-caption mt-12">
                     Latarnik Simulator 2026 • Premium Edition
                 </p>
             </div>

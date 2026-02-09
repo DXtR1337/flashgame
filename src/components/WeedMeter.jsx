@@ -43,15 +43,15 @@ const WeedMeter = ({ className }) => {
             transition={level === 'crisis' || level === 'empty' ? { duration: 0.4, repeat: Infinity, repeatDelay: 2 } : {}}
             className={className || "fixed top-52 right-6 z-50 pointer-events-none"}
         >
-            <div className={`bg-slate-900/90 backdrop-blur-xl border-2 rounded-2xl px-3 py-2.5 shadow-xl w-44 ${
-                level === 'empty' ? 'border-red-500/60' :
-                level === 'crisis' ? 'border-red-500/40' :
-                level === 'low' ? 'border-amber-500/30' :
-                'border-slate-700/50'
+            <div className={`bg-surface/95 border rounded-xl px-3 py-2.5 shadow-lg w-44 ${
+                level === 'empty' ? 'border-red-500/50' :
+                level === 'crisis' ? 'border-red-500/30' :
+                level === 'low' ? 'border-amber-500/20' :
+                'border-[var(--border-subtle)]'
             }`}>
                 <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-lg">{statusEmoji}</span>
-                    <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider leading-none">
+                    <span className="text-label leading-none">
                         Niedobór
                     </span>
                 </div>
@@ -68,7 +68,7 @@ const WeedMeter = ({ className }) => {
                 </div>
 
                 {/* Status text */}
-                <p className={`text-[8px] font-bold leading-none ${
+                <p className={`text-caption font-medium leading-none ${
                     level === 'empty' ? 'text-red-400' :
                     level === 'crisis' ? 'text-red-300' :
                     level === 'low' ? 'text-amber-400/80' :

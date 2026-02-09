@@ -103,6 +103,11 @@ export const useGameStore = create(
             // Latest Achievement (for toast)
             latestAchievement: null,
 
+            // Layout Editor (dev tool, NOT persisted)
+            layoutEditMode: false,
+            layoutOverrides: {},   // { kitchen: { trash: { x, y, w, h, rot } }, ... }
+            layoutSelectedId: null,
+
             // ============== CORE ACTIONS ==============
 
             setUsername: (name) => set({ username: name }),
@@ -110,9 +115,9 @@ export const useGameStore = create(
             setGameState: (state) => set({ gameState: state }),
 
             addXp: (amount) => {
-                const currentXp = get().xp
-                const currentLevel = get().level
-                const newXp = currentXp + amount
+                const { xp, level, trust } = get()
+                const bonus = trust.michal >= 80 ? 1.2 : trust.michal >= 50 ? 1.1 : 1
+                const newXp = xp + Math.round(amount * bonus)
                 const newLevel = Math.floor(newXp / 100) + 1
                 set({ xp: newXp, level: newLevel })
             },
@@ -287,6 +292,26 @@ export const useGameStore = create(
                 stats: { ...state.stats, [stat]: (state.stats[stat] || 0) + 1 }
             })),
 
+            // ============== LAYOUT EDITOR ACTIONS ==============
+
+            setLayoutEditMode: (v) => set({ layoutEditMode: v }),
+            setLayoutSelectedId: (id) => set({ layoutSelectedId: id }),
+            setLayoutOverride: (room, objId, props) => set(state => ({
+                layoutOverrides: {
+                    ...state.layoutOverrides,
+                    [room]: {
+                        ...(state.layoutOverrides[room] || {}),
+                        [objId]: { ...(state.layoutOverrides[room]?.[objId] || {}), ...props }
+                    }
+                }
+            })),
+            clearLayoutOverrides: () => set({ layoutOverrides: {}, layoutSelectedId: null }),
+            clearLayoutOverride: (room, objId) => set(state => {
+                const roomOvs = { ...(state.layoutOverrides[room] || {}) }
+                delete roomOvs[objId]
+                return { layoutOverrides: { ...state.layoutOverrides, [room]: roomOvs } }
+            }),
+
             // ============== RESET ==============
 
             resetGame: () => set({
@@ -335,7 +360,11 @@ export const useGameStore = create(
             })
         }),
         {
-            name: 'latarnik-simulator-storage'
+            name: 'latarnik-simulator-storage',
+            partialize: (state) => {
+                const { layoutEditMode, layoutOverrides, layoutSelectedId, ...persisted } = state
+                return persisted
+            }
         }
     )
 )

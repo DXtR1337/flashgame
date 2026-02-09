@@ -22,7 +22,7 @@ const AchievementToast = ({ achievement, onClose }) => {
             exit={{ y: -100, opacity: 0, scale: 0.8 }}
             className="fixed top-4 left-1/2 -translate-x-1/2 z-[1000]"
         >
-            <div className={`relative px-6 py-4 rounded-2xl shadow-2xl border-2 backdrop-blur-xl flex items-center gap-4
+            <div className={`relative px-6 py-4 rounded-xl shadow-2xl border-2 flex items-center gap-4 grain
                 ${isPlagaAchievement
                     ? 'bg-red-950/90 border-red-500'
                     : isHidden
@@ -44,7 +44,7 @@ const AchievementToast = ({ achievement, onClose }) => {
 
                 {/* Content */}
                 <div>
-                    <div className={`text-xs uppercase tracking-widest mb-1
+                    <div className={`text-label mb-1
                         ${isPlagaAchievement ? 'text-red-400' : isHidden ? 'text-purple-400' : 'text-amber-400'}
                     `}>
                         {isHidden ? 'SEKRETNY ACHIEVEMENT!' : 'ACHIEVEMENT ODBLOKOWANY!'}

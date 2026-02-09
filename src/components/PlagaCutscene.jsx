@@ -88,7 +88,7 @@ const PlagaCutscene = ({ onComplete }) => {
                     onClick={() => {
                         onComplete()
                     }}
-                    className="absolute bottom-8 right-8 px-4 py-2 text-slate-600 hover:text-white text-sm uppercase tracking-widest transition-colors"
+                    className="absolute bottom-8 right-8 px-4 py-2 text-slate-600 hover:text-white text-label transition-colors"
                 >
                     Pomiń →
                 </motion.button>

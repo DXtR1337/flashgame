@@ -77,19 +77,19 @@ const GameOver = ({ message }) => {
                 </motion.div>
 
                 {/* Title */}
-                <h2 className="text-4xl md:text-5xl font-black italic text-red-500 mb-4 tracking-tighter uppercase">
+                <h2 className="font-pixel text-3xl text-red-400 mb-4">
                     {content.title}
                 </h2>
 
                 {/* Subtitle */}
-                <p className="text-slate-400 font-medium mb-8 text-lg">
+                <p className="text-body text-slate-400 mb-8">
                     {content.subtitle}
                 </p>
 
                 {/* Stats */}
                 {stats && (
                     <div className="bg-slate-900/50 rounded-xl p-4 mb-8 text-left">
-                        <h3 className="text-xs uppercase tracking-widest text-slate-500 mb-2">Statystyki tej sesji</h3>
+                        <h3 className="text-label mb-2">Statystyki tej sesji</h3>
                         <div className="grid grid-cols-2 gap-2 text-sm">
                             <div className="text-slate-400">Próby ucieczki:</div>
                             <div className="text-white font-bold">{stats.escapeAttempts || 0}</div>

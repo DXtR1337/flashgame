@@ -1,19 +1,22 @@
-import React, { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { RotateCw, Check } from 'lucide-react'
+import { RotateCw, Check, Clock } from 'lucide-react'
 
 const GRID_COLS = 6
 const GRID_ROWS = 6
 const CELL_SIZE = 44
+const TIMER_SECONDS = 60
 
 // Each dish piece: shape is array of [row, col] offsets from top-left
 const DISHES = [
-    { id: 'plate1', label: 'Talerz', emoji: '🍽️', color: 'bg-slate-200', shape: [[0,0],[0,1],[1,0],[1,1]] },
-    { id: 'pot1', label: 'Garnek', emoji: '🍲', color: 'bg-amber-200', shape: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]] },
-    { id: 'glass1', label: 'Szklanka', emoji: '🥛', color: 'bg-blue-200/70', shape: [[0,0],[1,0],[2,0]] },
-    { id: 'glass2', label: 'Szklanka', emoji: '🥛', color: 'bg-blue-200/70', shape: [[0,0],[1,0],[2,0]] },
-    { id: 'bowl1', label: 'Miska', emoji: '🥣', color: 'bg-orange-200', shape: [[0,0],[0,1]] },
-    { id: 'fork1', label: 'Sztućce', emoji: '🍴', color: 'bg-gray-300', shape: [[0,0],[1,0]] },
+    { id: 'plate1', label: 'Talerz', emoji: '🍽️', color: 'bg-slate-200', shape: [[0,0],[0,1],[1,0],[1,1]] },      // 2x2
+    { id: 'pot1', label: 'Garnek', emoji: '🍲', color: 'bg-amber-200', shape: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]] }, // 2x3
+    { id: 'glass1', label: 'Szklanka', emoji: '🥛', color: 'bg-blue-200/70', shape: [[0,0],[1,0],[2,0]] },          // 1x3
+    { id: 'glass2', label: 'Szklanka', emoji: '🥛', color: 'bg-blue-200/70', shape: [[0,0],[1,0],[2,0]] },          // 1x3
+    { id: 'bowl1', label: 'Miska', emoji: '🥣', color: 'bg-orange-200', shape: [[0,0],[0,1]] },                     // 1x2
+    { id: 'fork1', label: 'Sztućce', emoji: '🍴', color: 'bg-gray-300', shape: [[0,0],[1,0]] },                     // 2x1
+    { id: 'pan1', label: 'Patelnia', emoji: '🍳', color: 'bg-red-200', shape: [[0,0],[1,0],[1,1],[1,2]] },          // L-shape
+    { id: 'cup1', label: 'Kubek', emoji: '☕', color: 'bg-emerald-200', shape: [[0,0],[0,1],[1,0]] },               // corner
 ]
 
 function rotateShape(shape) {
@@ -57,6 +60,32 @@ const TetrisDishwasher = ({ onComplete }) => {
     const [hoverCell, setHoverCell] = useState(null)
     const [message, setMessage] = useState(null)
     const [isDone, setIsDone] = useState(false)
+    const [timer, setTimer] = useState(TIMER_SECONDS)
+    const [timedOut, setTimedOut] = useState(false)
+
+    // Timer countdown
+    useEffect(() => {
+        if (isDone || timedOut) return
+        if (timer <= 0) {
+            setTimedOut(true)
+            setMessage('Michał patrzy na zegarek... Za wolno!')
+            setTimeout(() => {
+                setGrid(emptyGrid())
+                setPlacedIds([])
+                setSelectedDish(null)
+                setDishShapes(Object.fromEntries(DISHES.map(d => [d.id, normalizeShape(d.shape)])))
+                setHoverCell(null)
+                setMessage(null)
+                setTimer(TIMER_SECONDS)
+                setTimedOut(false)
+            }, 2000)
+            return
+        }
+        const interval = setInterval(() => {
+            setTimer(prev => prev - 1)
+        }, 1000)
+        return () => clearInterval(interval)
+    }, [timer, isDone, timedOut])
 
     const handleRotate = useCallback(() => {
         if (!selectedDish) return
@@ -80,7 +109,7 @@ const TetrisDishwasher = ({ onComplete }) => {
     }, [handleRotate])
 
     const handleCellClick = useCallback((row, col) => {
-        if (!selectedDish || isDone) return
+        if (!selectedDish || isDone || timedOut) return
         const shape = dishShapes[selectedDish]
         if (canPlace(grid, shape, row, col)) {
             const newGrid = placeOnGrid(grid, shape, row, col, selectedDish)
@@ -98,7 +127,7 @@ const TetrisDishwasher = ({ onComplete }) => {
             setMessage('Nie mieści się! Spróbuj obrócić lub inne miejsce.')
             setTimeout(() => setMessage(null), 1500)
         }
-    }, [selectedDish, dishShapes, grid, placedIds, isDone, onComplete])
+    }, [selectedDish, dishShapes, grid, placedIds, isDone, timedOut, onComplete])
 
     // Preview cells when hovering grid
     const getPreviewCells = () => {
@@ -112,7 +141,7 @@ const TetrisDishwasher = ({ onComplete }) => {
         : false
 
     return (
-        <div className="flex flex-col items-center gap-4 p-6 bg-slate-900/95 backdrop-blur-2xl rounded-[3rem] border-4 border-slate-700 shadow-2xl max-w-lg w-full select-none">
+        <div className="flex flex-col items-center gap-4 p-6 bg-surface rounded-2xl border border-[var(--border-subtle)] shadow-xl grain max-w-lg w-full select-none">
             <div className="text-center">
                 <h2 className="text-xl font-black text-white uppercase tracking-tighter mb-1">
                     🍽️ Zmywarkowy Tetris
@@ -120,6 +149,16 @@ const TetrisDishwasher = ({ onComplete }) => {
                 <p className="text-slate-400 text-xs">
                     Wybierz naczynie → kliknij siatkę aby umieścić. [R] = obrót.
                 </p>
+            </div>
+
+            {/* Timer */}
+            <div className={`flex items-center gap-2 px-4 py-1.5 rounded-xl border ${
+                timer <= 15 ? 'bg-red-900/30 border-red-500/50' : timer <= 30 ? 'bg-amber-900/30 border-amber-500/50' : 'bg-slate-800/50 border-slate-600/50'
+            }`}>
+                <Clock size={14} className={timer <= 15 ? 'text-red-400' : timer <= 30 ? 'text-amber-400' : 'text-slate-400'} />
+                <span className={`text-sm font-black tabular-nums ${timer <= 15 ? 'text-red-400 animate-pulse' : timer <= 30 ? 'text-amber-400' : 'text-slate-300'}`}>
+                    {timer}s
+                </span>
             </div>
 
             {/* Dish selection */}
@@ -203,7 +242,7 @@ const TetrisDishwasher = ({ onComplete }) => {
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="text-red-400 text-xs font-bold"
+                        className={`text-xs font-bold ${timedOut ? 'text-amber-400' : 'text-red-400'}`}
                     >
                         {message}
                     </motion.div>

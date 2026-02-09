@@ -36,14 +36,14 @@ const Map = ({ isOpen, onClose }) => {
                 <motion.div
                     initial={{ scale: 0.9, y: 20 }}
                     animate={{ scale: 1, y: 0 }}
-                    className="relative w-full max-w-2xl aspect-[4/3] bg-slate-900 rounded-[2rem] border-4 border-slate-800 shadow-2xl p-8 overflow-hidden"
+                    className="relative w-full max-w-2xl aspect-[4/3] bg-surface rounded-2xl border border-[var(--border-subtle)] shadow-2xl p-8 overflow-hidden grain"
                     onClick={e => e.stopPropagation()}
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between mb-8">
                         <div className="flex items-center gap-3">
                             <Home className="text-emerald-400" size={32} />
-                            <h2 className="text-3xl font-black text-white italic tracking-tighter uppercase">Mapa Mieszkania</h2>
+                            <h2 className="font-pixel text-2xl text-white">Mapa Mieszkania</h2>
                         </div>
                         <button onClick={() => {
                             onClose()
@@ -74,8 +74,8 @@ const Map = ({ isOpen, onClose }) => {
                                 >
                                     <room.icon className="text-white/80" size={32} />
                                     <div className="text-center">
-                                        <div className="text-[10px] font-black uppercase text-white/60 tracking-widest">{room.name}</div>
-                                        <div className="text-xl font-black text-white">{state.total}%</div>
+                                        <div className="text-caption text-white/60">{room.name}</div>
+                                        <div className="text-stat text-white">{state.total}%</div>
                                     </div>
 
                                     {/* Progress Bar Mini */}
@@ -90,16 +90,16 @@ const Map = ({ isOpen, onClose }) => {
                     {/* Footer Info */}
                     <div className="mt-8 grid grid-cols-3 gap-4">
                         <div className="bg-slate-800/50 p-4 rounded-xl border border-white/5">
-                            <div className="text-[10px] text-slate-500 font-bold uppercase mb-1">Status Ogólny</div>
-                            <div className="text-xl font-black text-emerald-400">DOBRY</div>
+                            <div className="text-label mb-1">Status Ogólny</div>
+                            <div className="text-stat text-emerald-400">DOBRY</div>
                         </div>
                         <div className="bg-slate-800/50 p-4 rounded-xl border border-white/5">
-                            <div className="text-[10px] text-slate-500 font-bold uppercase mb-1">Misje Ukończone</div>
-                            <div className="text-xl font-black text-white">{completedMissions.length} / 15</div>
+                            <div className="text-label mb-1">Misje Ukończone</div>
+                            <div className="text-stat text-white">{completedMissions.length} / 15</div>
                         </div>
                         <div className="bg-slate-800/50 p-4 rounded-xl border border-white/5">
-                            <div className="text-[10px] text-slate-500 font-bold uppercase mb-1">Zapach</div>
-                            <div className="text-xl font-black text-blue-400 italic">MORZE</div>
+                            <div className="text-label mb-1">Zapach</div>
+                            <div className="text-stat text-blue-400">MORZE</div>
                         </div>
                     </div>
                 </motion.div>

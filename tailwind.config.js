@@ -6,12 +6,22 @@ export default {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                pixel: ['"Silkscreen"', 'monospace'],
+            },
             colors: {
                 'dirty-brown': '#8B7355',
                 'dirty-green': '#6B8E5A',
                 'clean-blue': '#E8F4FD',
                 'clean-white': '#FFF8F0',
                 'clean-mint': '#B8E6D0',
+                'surface': '#1a1c25',
+                'elevated': '#242731',
+                'deep': '#0f1117',
+                'gold': '#e8a838',
+                'sage': '#5cb87a',
+                'steel': '#6b8acd',
             },
             animation: {
                 'sparkle': 'sparkle 1.5s ease-in-out infinite',

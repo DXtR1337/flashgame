@@ -1,14 +1,17 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useGameStore } from '../store/useGameStore'
 import { motion } from 'framer-motion'
-import { Trash2, User, Play, Wrench, Wind, Gamepad2, MessageCircle } from 'lucide-react'
+import { User, Play } from 'lucide-react'
 
 const TUTORIAL_ITEMS = [
-    { icon: '🧹', title: 'Narzędzia', desc: 'Klawisze 1-6 wybierają narzędzie. Każde zadanie wymaga odpowiedniego.' },
-    { icon: '🌿', title: 'Przerwy', desc: 'Szymon potrzebuje przerw. Idź do okna gdy meter spada.' },
-    { icon: '🎮', title: 'Mini-gry', desc: 'Szorowanie, zamiatanie, sortowanie — każde zadanie to wyzwanie.' },
-    { icon: '💬', title: 'Dialogi', desc: 'Michał komentuje. Bartek milczy. Szymon narzeka. Jak w życiu.' },
+    { icon: '🧹', title: 'Narzędzia', desc: 'Klawisze 1-6 wybierają narzędzie. Każde zadanie wymaga odpowiedniego.', accent: 'border-l-gold' },
+    { icon: '🌿', title: 'Przerwy', desc: 'Szymon potrzebuje przerw. Idź do okna gdy meter spada.', accent: 'border-l-sage' },
+    { icon: '🎮', title: 'Mini-gry', desc: 'Szorowanie, zamiatanie, sortowanie — każde zadanie to wyzwanie.', accent: 'border-l-steel' },
+    { icon: '💬', title: 'Dialogi', desc: 'Michał komentuje. Bartek milczy. Szymon narzeka. Jak w życiu.', accent: 'border-l-red-400' },
+    { icon: '🥚', title: 'Sekrety', desc: 'Klikaj w meble. Szukaj skarpetek. Badaj. Nie wszystko jest takie jak wygląda.', accent: 'border-l-purple-400' },
 ]
+
+const FLOAT_EMOJIS = ['🧹', '🧽', '🪣', '🧴', '🗑️', '🧦', '🍕', '🎮', '☕', '🪰']
 
 const StartScreen = () => {
     const { setGameState, setAvatar, setUsername } = useGameStore()
@@ -27,21 +30,45 @@ const StartScreen = () => {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center p-8 text-center max-w-2xl mx-auto">
+        <div className="relative flex flex-col items-center justify-center p-8 text-center max-w-2xl mx-auto grain overflow-hidden">
+            {/* Floating emoji background */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+                {FLOAT_EMOJIS.map((emoji, i) => (
+                    <motion.div
+                        key={i}
+                        className="absolute text-2xl opacity-[0.06]"
+                        initial={{
+                            x: `${10 + (i * 9) % 80}%`,
+                            y: '110%',
+                        }}
+                        animate={{
+                            y: '-10%',
+                            rotate: [0, 360],
+                        }}
+                        transition={{
+                            duration: 15 + i * 2,
+                            repeat: Infinity,
+                            delay: i * 1.3,
+                            ease: 'linear',
+                        }}
+                    >
+                        {emoji}
+                    </motion.div>
+                ))}
+            </div>
+
             <motion.div
-                initial={{ y: -50, opacity: 0 }}
+                initial={{ y: -30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="mb-6"
+                className="mb-8"
             >
-                <div className="relative inline-block">
-                    <Trash2 className="w-20 h-20 text-slate-400 mb-3 mx-auto" />
-                    <div className="absolute top-0 right-0 text-3xl animate-bounce">🙁</div>
-                </div>
-                <h1 className="text-5xl font-black bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent mb-2">
-                    LATARNIK SIMULATOR 2026
+                <div className="text-5xl mb-4">🧹</div>
+                <h1 className="font-pixel text-4xl text-gold drop-shadow-[0_0_20px_rgba(232,168,56,0.3)] mb-3">
+                    LATARNIK
                 </h1>
-                <p className="text-xl text-slate-400 font-medium">Droga do Czystości</p>
-                <div className="mt-3 text-xs text-slate-500 italic p-2 bg-slate-900/50 rounded-lg">
+                <h2 className="font-pixel text-lg text-slate-400 mb-1">SIMULATOR 2026</h2>
+                <p className="text-body text-slate-500 italic">Droga do Czystości</p>
+                <div className="mt-3 text-caption p-2 bg-surface/80 rounded-lg border border-[var(--border-subtle)] italic">
                     Dedykowane Szymonowi "Latarnikowi" Prokopiukowi, na podstawie wydarzeń prawdziwych.
                 </div>
             </motion.div>
@@ -51,38 +78,38 @@ const StartScreen = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="w-full max-w-md mb-6"
+                className="w-full max-w-md mb-8"
             >
                 <div className="grid grid-cols-2 gap-2">
                     {TUTORIAL_ITEMS.map((item, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.3 + i * 0.1 }}
-                            className="bg-slate-800/80 border border-slate-700/50 rounded-xl p-3 text-left"
+                            className={`bg-elevated/90 border border-[var(--border-subtle)] border-l-4 ${item.accent} rounded-lg p-3 text-left ${i === 4 ? 'col-span-2' : ''}`}
                         >
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="text-xl">{item.icon}</span>
-                                <span className="text-xs font-black text-white uppercase tracking-wider">{item.title}</span>
+                                <span className="text-lg">{item.icon}</span>
+                                <span className="text-label text-white/90">{item.title}</span>
                             </div>
-                            <p className="text-[10px] text-slate-400 leading-snug">{item.desc}</p>
+                            <p className="text-caption leading-snug">{item.desc}</p>
                         </motion.div>
                     ))}
                 </div>
             </motion.div>
 
             {/* Avatar Upload */}
-            <div className="mb-6 w-full max-w-sm">
-                <label className="block text-sm font-bold text-slate-300 mb-3 uppercase tracking-widest">
-                    TWÓJ AVATAR
+            <div className="mb-8 w-full max-w-sm">
+                <label className="text-label mb-3 block">
+                    Twój Avatar
                 </label>
                 <div className="relative group cursor-pointer">
-                    <div className="w-28 h-28 mx-auto rounded-full border-4 border-slate-700 bg-slate-800 flex items-center justify-center overflow-hidden transition-all group-hover:border-emerald-500">
+                    <div className="w-24 h-24 mx-auto rounded-full border-2 border-[var(--border-subtle)] bg-surface flex items-center justify-center overflow-hidden transition-all group-hover:border-gold/50">
                         {preview ? (
                             <img src={preview} alt="Profile" className="w-full h-full object-cover" />
                         ) : (
-                            <User className="w-12 h-12 text-slate-600 group-hover:text-emerald-500" />
+                            <User className="w-10 h-10 text-slate-600 group-hover:text-gold/60" />
                         )}
                         <input
                             type="file"
@@ -91,23 +118,23 @@ const StartScreen = () => {
                             accept="image/*"
                         />
                     </div>
-                    {!preview && <p className="mt-2 text-xs text-slate-500">Kliknij, aby wgrać zdjęcie</p>}
+                    {!preview && <p className="mt-2 text-caption text-center">Kliknij, aby wgrać zdjęcie</p>}
                 </div>
             </div>
 
-            {/* Start Button — big, pulsing amber */}
+            {/* Start Button */}
             <motion.button
                 onClick={() => setGameState('PLAYING')}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group w-full max-w-xs"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex items-center justify-center gap-3 bg-gold hover:bg-gold/90 px-12 py-4 rounded-xl font-pixel text-xl text-deep transition-colors shadow-lg"
             >
-                <div className="absolute inset-0 bg-amber-500/20 rounded-2xl blur-xl animate-pulse" />
-                <div className="relative flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 py-5 rounded-2xl font-black text-2xl text-slate-950 transition-all shadow-[0_0_30px_rgba(245,158,11,0.3)] border-2 border-amber-400/50">
-                    <Play className="fill-current" size={28} />
-                    ROZPOCZNIJ
-                </div>
+                <Play className="fill-current" size={22} />
+                START
             </motion.button>
+
+            {/* Version */}
+            <p className="mt-6 text-[10px] text-slate-600 tracking-wider">Wersja 2026.02</p>
         </div>
     )
 }

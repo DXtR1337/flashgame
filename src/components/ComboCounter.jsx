@@ -50,16 +50,16 @@ const ComboCounter = () => {
                     scale: showEffect ? 1.1 : 1
                 }}
                 exit={{ opacity: 0, x: 50 }}
-                className={`fixed top-32 right-4 z-50 px-4 py-3 rounded-2xl border-2 ${getComboColor()} backdrop-blur-xl`}
+                className={`fixed top-[7.5rem] right-4 z-50 px-4 py-3 rounded-xl border-2 ${getComboColor()}`}
             >
                 <div className="flex items-center gap-2">
                     <Zap className="w-5 h-5" />
                     <div>
-                        <div className="text-xs uppercase tracking-widest opacity-70">
+                        <div className="text-label opacity-70">
                             {getComboTitle()}
                         </div>
                         <div className="flex items-baseline gap-2">
-                            <span className="text-2xl font-black">x{combo}</span>
+                            <span className="text-stat text-2xl">x{combo}</span>
                             <span className="text-sm opacity-70">{getMultiplier()} XP</span>
                         </div>
                     </div>

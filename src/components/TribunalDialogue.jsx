@@ -85,7 +85,12 @@ const TribunalDialogue = ({ mission, onComplete }) => {
         }
 
         if (ending.achievement) {
-            // Achievement logic would go here
+            const achData = {
+                id: ending.achievement,
+                title: ending.achievement === 'penance' ? 'Pokuta' : 'Kosztowna Lekcja',
+                description: ending.text
+            }
+            addAchievement(achData)
         }
 
         setTimeout(onComplete, 3000)
@@ -112,7 +117,7 @@ const TribunalDialogue = ({ mission, onComplete }) => {
                     className="text-center max-w-md"
                 >
                     <div className="text-6xl mb-4">{getTrustEmoji()}</div>
-                    <h2 className={`text-3xl font-black mb-4 ${getTrustColor()}`}>
+                    <h2 className={`text-3xl font-pixel mb-4 ${getTrustColor()}`}>
                         {trust >= 70 ? 'POKÓJ PRZYWRÓCONY' : trust >= 40 ? 'NAPIĘCIE OSŁABŁO' : 'KOSZTOWNA LEKCJA'}
                     </h2>
                     <p className="text-slate-400">Final Trust: {trust}%</p>
@@ -160,7 +165,7 @@ const TribunalDialogue = ({ mission, onComplete }) => {
                             {/* Speaker */}
                             <div className="flex items-center justify-center gap-2 mb-4">
                                 <MessageSquare size={20} className="text-slate-500" />
-                                <span className="text-slate-500 uppercase tracking-widest text-sm">
+                                <span className="text-label">
                                     {currentRound?.speaker}
                                 </span>
                             </div>

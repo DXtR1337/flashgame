@@ -69,7 +69,7 @@ const SweepMiniGame = ({ onComplete }) => {
     const progress = ((dirtParticles.length - remaining) / dirtParticles.length) * 100
 
     return (
-        <div className="flex flex-col items-center gap-6 p-8 bg-slate-900/95 backdrop-blur-2xl rounded-[3rem] border-4 border-slate-700 shadow-2xl max-w-md w-full select-none">
+        <div className="flex flex-col items-center gap-6 p-8 bg-surface rounded-2xl border border-[var(--border-subtle)] shadow-xl grain max-w-md w-full select-none">
             <div className="text-center">
                 <h2 className="text-xl font-black text-white uppercase tracking-tighter mb-1">
                     OPERACJA: MIOTŁA 🧹
