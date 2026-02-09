@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-slate-950 text-slate-50;
+    }
+}
+
+.dirty-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.dirty-area::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(85, 65, 45, 0.4);
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+
+.dirty-overlay {
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(circle, rgba(139, 115, 85, 0.2) 0%, rgba(107, 142, 90, 0.1) 100%);
+    mix-blend-mode: multiply;
+}
+
+.clean-shimmer {
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(45deg, rgba(232, 244, 253, 0.1) 0%, rgba(184, 230, 208, 0.1) 100%);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dust-particle {
+    @apply absolute rounded-full bg-dirty-brown opacity-20 pointer-events-none;
+}
+
+.sparkle-particle {
+    @apply absolute animate-sparkle rounded-full bg-clean-mint opacity-60 pointer-events-none;
+    box-shadow: 0 0 8px white;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.sparkle-effect {
+    @apply animate-sparkle;
+}
